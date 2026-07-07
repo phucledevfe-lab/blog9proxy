@@ -1,0 +1,41 @@
+/* =============================================================================
+   L2 Parent Category — category-l2.php
+   New-only styles. Hero + cluster sections inherit from css/pillar.css.
+   ============================================================================= */
+
+/* -- Hero override: remove bottom border and collapse gap before CTA (L2 only) */
+.pillar-hero {
+  border-bottom: none;
+  margin-bottom: 12px;
+}
+
+/* -- Remove divider lines between child category sections (L2 only) ----------- */
+/* pillar.css adds border-bottom: 1px to .pillar-cluster-section.              */
+/* L3 does not use this class, so this override is safe and scoped to L2.      */
+.pillar-cluster-section {
+  border-bottom: none;
+  padding-bottom: 32px;
+}
+
+.pillar-cluster-section:last-of-type {
+  padding-bottom: 0;
+}
+
+/* -- Cluster post grid: 3 columns (pillar.css uses 4 — override here) --------- */
+.l2-cluster-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 20px !important;
+}
+
+/* -- Responsive --------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .l2-cluster-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .l2-cluster-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
